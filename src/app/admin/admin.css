@@ -1,0 +1,377 @@
+/* Legacy styles for the private admin inbox, scoped under .admin-page. */
+
+.admin-page .ibm-header {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.admin-page .ibm-header-inner {
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+}
+
+.admin-page .ibm-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.admin-page .ibm-brand-mark {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  background: #0f172a;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.admin-page .ibm-brand-name {
+  font-size: 1.2rem;
+  color: #111827;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.admin-page .ibm-nav {
+  display: flex;
+  align-items: center;
+  gap: 2.35rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.admin-page .ibm-nav-item {
+  position: relative;
+  font-size: 0.92rem;
+  color: #18181b;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.admin-page .ibm-nav-item::after {
+  content: "▾";
+  font-size: 0.7rem;
+  opacity: 0.8;
+}
+
+.admin-page .ibm-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.admin-page .ibm-icon-button {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #111827;
+  cursor: pointer;
+}
+
+.admin-page .ibm-main {
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+.ibm-eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.ibm-cta-group {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.ibm-primary-cta,
+.ibm-secondary-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.9rem 1.35rem;
+  border-radius: 0;
+  border: 1px solid rgba(17, 24, 39, 0.2);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  font-weight: 500;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.ibm-primary-cta {
+  background: #0f62fe;
+  color: #ffffff;
+  border-color: #0f62fe;
+}
+
+.ibm-secondary-cta {
+  background: transparent;
+  color: #111827;
+  border-color: rgba(17, 24, 39, 0.2);
+}
+
+.ibm-primary-cta:hover,
+.ibm-secondary-cta:hover,
+.ibm-icon-button:hover,
+.ibm-nav-item:hover,
+.ibm-mobile-item:hover,
+.ibm-mini-stats div:hover {
+  background-color: rgba(15, 98, 254, 0.08);
+  color: #0f62fe;
+  border-color: rgba(15, 98, 254, 0.28);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(15, 98, 254, 0.08);
+}
+
+.ibm-primary-cta:hover {
+  background-color: #0a52d6;
+  color: #fff;
+}
+.admin-page {
+  min-height: 100vh;
+  background: #f2f2f2;
+  color: #161616;
+}
+
+.admin-header-label,
+.admin-panel-eyebrow {
+  color: #525252;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.admin-home-link {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border: 1px solid rgba(22, 22, 22, 0.2);
+  padding: 0.5rem 0.85rem;
+  color: #161616;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.admin-home-link::after {
+  content: none;
+}
+
+.admin-home-link:hover,
+.admin-secondary-button:hover,
+.admin-icon-button:hover {
+  border-color: #0f62fe;
+  color: #0f62fe;
+}
+
+.admin-login-main {
+  display: flex;
+  min-height: calc(100vh - 78px);
+  align-items: center;
+  padding-block: 4rem;
+}
+
+.admin-login-layout {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.8fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-block: 2rem;
+}
+
+.admin-login-title {
+  max-width: 12ch;
+  color: #161616;
+  font-size: 3.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.admin-login-summary {
+  max-width: 34rem;
+  margin-top: 1.5rem;
+  color: #525252;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+.admin-login-panel {
+  width: 100%;
+  max-width: 30rem;
+  justify-self: end;
+  border-top: 4px solid #0f62fe;
+  background: #fff;
+  padding: 2rem;
+  box-shadow: 0 16px 40px rgba(17, 24, 39, 0.08);
+}
+
+.admin-icon-button,
+.admin-secondary-button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(22, 22, 22, 0.2);
+  background: transparent;
+  color: #161616;
+}
+
+.admin-icon-button {
+  width: 2.5rem;
+}
+
+.admin-secondary-button {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+.admin-inbox-layout {
+  color: #161616;
+}
+
+.admin-inbox-layout aside {
+  background: rgba(255, 255, 255, 0.54);
+}
+
+.admin-page [class~="bg-slate-950"] {
+  background-color: #f2f2f2 !important;
+}
+
+.admin-page [class~="bg-slate-900"] {
+  background-color: #fff !important;
+}
+
+.admin-page [class~="bg-white/10"] {
+  background-color: rgba(15, 98, 254, 0.08) !important;
+}
+
+.admin-page [class~="bg-white/5"] {
+  background-color: rgba(22, 22, 22, 0.025) !important;
+}
+
+.admin-page [class~="border-white/10"],
+.admin-page [class~="border-white/15"] {
+  border-color: rgba(22, 22, 22, 0.14) !important;
+}
+
+.admin-page [class~="text-white"],
+.admin-page [class~="text-slate-100"],
+.admin-page [class~="text-slate-200"] {
+  color: #161616 !important;
+}
+
+.admin-page [class~="text-slate-300"],
+.admin-page [class~="text-slate-400"] {
+  color: #525252 !important;
+}
+
+.admin-page [class~="text-slate-500"] {
+  color: #6f6f6f !important;
+}
+
+.admin-page [class~="text-slate-950"] {
+  color: #fff !important;
+}
+
+.admin-page [class~="text-sky-300"],
+.admin-page [class~="text-cyan-300"],
+.admin-page [class~="hover:text-sky-300"]:hover {
+  color: #0f62fe !important;
+}
+
+.admin-page [class~="text-amber-300"] {
+  color: #8a4b08 !important;
+}
+
+.admin-page [class~="text-emerald-300"] {
+  color: #0e6027 !important;
+}
+
+.admin-page [class~="text-red-200"],
+.admin-page [class~="text-red-300"] {
+  color: #a2191f !important;
+}
+
+.admin-page [class~="bg-sky-400"] {
+  background-color: #0f62fe !important;
+}
+
+.admin-page [class~="bg-red-400/10"] {
+  background-color: rgba(218, 30, 40, 0.08) !important;
+}
+
+.admin-page [class~="bg-emerald-400/10"] {
+  background-color: rgba(14, 96, 39, 0.08) !important;
+}
+
+.admin-page [class~="border-red-400/30"] {
+  border-color: rgba(218, 30, 40, 0.28) !important;
+}
+
+.admin-page [class~="border-emerald-400/30"] {
+  border-color: rgba(14, 96, 39, 0.28) !important;
+}
+
+.admin-page [class~="focus:border-sky-400/50"]:focus {
+  border-color: rgba(15, 98, 254, 0.65) !important;
+}
+
+.admin-page [class~="hover:border-sky-300"]:hover {
+  border-color: #0f62fe !important;
+}
+
+.admin-page [class~="hover:border-emerald-300"]:hover {
+  border-color: #0e6027 !important;
+}
+
+.admin-page [class~="hover:text-emerald-300"]:hover {
+  color: #0e6027 !important;
+}
+
+@media (max-width: 767px) {
+  .admin-login-main {
+    min-height: calc(100vh - 64px);
+    padding-block: 2.5rem;
+  }
+
+  .admin-login-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-block: 0;
+  }
+
+  .admin-login-title {
+    font-size: 2.75rem;
+  }
+
+  .admin-login-panel {
+    justify-self: stretch;
+    padding: 1.5rem;
+  }
+}

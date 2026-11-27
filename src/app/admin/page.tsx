@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AdminInbox } from "@/components/admin-inbox";
+import "./admin.css";
 
 export const metadata: Metadata = {
   title: "Contact Inbox",
