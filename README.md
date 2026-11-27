@@ -1,39 +1,28 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nikhil Raj — Portfolio
 
-## Getting Started
+A personal portfolio built with Next.js 16, React 19, Tailwind CSS v4 and Framer Motion.
 
-First, run the development server:
+## Experience highlights
+
+- **Command palette** (`Ctrl/⌘ + K` or `/`): jump to sections, open any case study, copy the email, download the résumé, toggle the theme, or ask the AI anything.
+- **Interactive shell**: a working terminal on the home page (`help`, `projects`, `open sahayak`, `sudo hire nikhil`…) with history and tab completion.
+- **Nikhil AI**: a portfolio assistant grounded in `src/data/portfolio.ts`, with optional OpenAI fallback via `AI_API_KEY`.
+- **Skill explorer**: choose a skill to see the real projects that use it.
+- **Filterable project grid** with generated cover art for projects without screenshots, and a full case-study page per project.
+- Live neural-network hero canvas, scroll-drawn timeline, certificate lightbox, animated light/dark theme switch, and reduced-motion support throughout.
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Editing content
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All portfolio content lives in `src/data/portfolio.ts`: profile, skills, projects, journey and certificates. Each project can set an `imageUrl`; projects without one get a generated cover from their `motif` and `hue`. Social links and email are configured in `src/config/site.ts` (or the `NEXT_PUBLIC_*` environment variables).
 
 ## Contact Inbox
 
