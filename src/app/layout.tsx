@@ -78,7 +78,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-full">
+      {/* Browser extensions (e.g. Liner, Grammarly) inject attributes on <body> before hydration. */}
+      <body className="min-h-full" suppressHydrationWarning>
         <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
