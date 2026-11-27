@@ -1,55 +1,115 @@
 import "server-only";
 
 import { siteConfig } from "@/config/site";
+import { certifications, experience, hasLink, profile, projects, skillGroups, type Project } from "@/data/portfolio";
+
+const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** Words that identify each project in a question, e.g. "quantx" or "sahayak". */
+function projectAliases(project: Project) {
+  const firstWord = normalize(project.title.split(" ")[0]);
+  return [normalize(project.title), normalize(project.slug), firstWord.length >= 4 ? firstWord : ""].filter(Boolean);
+}
+
+function describeProject(project: Project) {
+  const links = [
+    hasLink(project.liveUrl) ? `Live: ${project.liveUrl}` : "",
+    hasLink(project.githubUrl) ? `Code: ${project.githubUrl}` : "",
+  ].filter(Boolean);
+  return [
+    `${project.title} — ${project.tagline}`,
+    project.shortDescription,
+    `Stack: ${project.technologies.join(", ")}. Status: ${project.status}.`,
+    links.join(" · "),
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
 
 const knowledgeBase = {
-  name: "Nikhil Raj",
-  education: "B.Tech Computer Science and Engineering at IIIT Manipur, specializing in Artificial Intelligence and Data Science.",
-  program: "B.Tech Computer Science and Engineering",
-  institute: "IIIT Manipur",
-  specialization: "Artificial Intelligence and Data Science",
-  currentYear: "3rd Year",
-  focus: "AI, machine learning, data science, full-stack engineering, and systems-level software development.",
-  skills:
-    "C++, Python, JavaScript, TypeScript, React, Next.js, Node.js, PostgreSQL, PyTorch, NumPy, Pandas, Scikit-learn, OpenCV, and more.",
-  projects: [
-    "Quant-X",
-    "QuantumLearn AI",
-    "Fraud Transaction Detection",
-    "Customer Segmentation System",
-    "Loan Prediction",
-    "Credit Default Risk",
-    "Titanic Survival Predictor",
-  ],
-  technologies: [
-    "C++",
-    "Python",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "PostgreSQL",
-    "NumPy",
-    "Pandas",
-    "Scikit-learn",
-    "PyTorch",
-    "OpenCV",
-    "Matplotlib",
-    "Plotly",
-  ],
+  name: profile.name,
+  role: profile.role,
+  education: `${profile.degree} at ${profile.institute}, specializing in ${profile.specialization} (${profile.currentStatus}).`,
+  about: profile.about,
+  currentFocus: profile.currentFocus,
+  availability: profile.availability,
+  roles: profile.roles,
+  offScreen: profile.offScreen,
+  skills: skillGroups,
+  projects: projects.map((project) => ({
+    title: project.title,
+    tagline: project.tagline,
+    summary: project.shortDescription,
+    domain: project.domain,
+    status: project.status,
+    stack: project.technologies,
+    live: hasLink(project.liveUrl) ? project.liveUrl : undefined,
+    code: hasLink(project.githubUrl) ? project.githubUrl : undefined,
+  })),
+  journey: experience,
+  certifications: certifications.map((item) => `${item.title} (${item.issuer}${item.date ? `, ${item.date}` : ""})`),
   contact: {
     email: siteConfig.email,
-    phone: siteConfig.phone,
     github: siteConfig.social.github,
     linkedin: siteConfig.social.linkedin,
     instagram: siteConfig.social.instagram,
     youtube: siteConfig.social.youtube,
   },
-  interests: "I work on real software systems, AI applications, data-driven products, and performance-oriented engineering challenges.",
-  currentBuild: "I am actively building technical projects around AI, data systems, software engineering, and practical product development.",
 };
 
-const baseSystemPrompt = `You are Nikhil AI, a helpful assistant for Nikhil Raj's portfolio. Only answer using the provided portfolio knowledge base. If something is missing, say: "I don't have that information yet. You can contact Nikhil directly." Keep answers concise, accurate, and professional.`;
+const baseSystemPrompt = `You are Nikhil AI, a helpful assistant for Nikhil Raj's portfolio. Only answer using the provided portfolio knowledge base. If something is missing, say: "I don't have that information yet. You can contact Nikhil directly." Keep answers concise, accurate, friendly and professional. Refer to Nikhil in the third person.`;
+
+function contactAnswer() {
+  const parts = [`Email: ${siteConfig.email}`, `GitHub: ${siteConfig.social.github}`, `LinkedIn: ${siteConfig.social.linkedin}`];
+  if (siteConfig.phone) parts.splice(1, 0, `Phone: ${siteConfig.phone}`);
+  return `You can reach Nikhil here:\n${parts.join("\n")}\n\nOr use the contact form on this page. He's ${profile.availability.toLowerCase()}.`;
+}
+
+function localAnswer(question: string): string | null {
+  const q = question.toLowerCase();
+  const compact = normalize(question);
+
+  if (/^(hi|hello|hey|namaste|yo)\b/.test(q)) {
+    return "Hello! Ask me about Nikhil's projects (try QuantumLearn AI or Sahayak), his skills, education, or how to contact him.";
+  }
+
+  const project = projects.find((item) => projectAliases(item).some((alias) => compact.includes(alias)));
+  if (project) return describeProject(project);
+
+  if (/(who is nikhil|introduce|who is he|about nikhil|about him|tell me about (him|nikhil)|who are you)/.test(q)) {
+    return `${profile.name} is a ${profile.currentStatus.toLowerCase()} ${profile.degree} student at ${profile.institute}, specializing in ${profile.specialization}. ${profile.about} He also works as a ${profile.roles.join(", ").toLowerCase()}.`;
+  }
+
+  if (/(contact|reach|email|mail|phone|linkedin|hire|get in touch)/.test(q)) return contactAnswer();
+
+  if (/(project|built|build|portfolio|work|made)/.test(q)) {
+    const featured = projects.filter((item) => item.featured).map((item) => item.title);
+    const others = projects.filter((item) => !item.featured).map((item) => item.title);
+    return `Highlights: ${featured.join(", ")}.\nAlso: ${others.join(", ")}.\n\nAsk me about any one of them for details.`;
+  }
+
+  if (/(tech|stack|skill|tool|language|framework|know|use)/.test(q)) {
+    return skillGroups.map((group) => `${group.title}: ${group.items.join(", ")}`).join("\n");
+  }
+
+  if (/(study|studies|college|university|institute|degree|branch|program|specializ|education|year)/.test(q)) {
+    return `He is pursuing ${profile.degree} at ${profile.institute}, specializing in ${profile.specialization}. He is currently in his ${profile.currentStatus.toLowerCase()}.`;
+  }
+
+  if (/(experience|journey|timeline|background|currently|working on|focus)/.test(q)) {
+    return `${experience.map((item) => `${item.period}: ${item.title}`).join("\n")}\n\n${profile.currentFocus}`;
+  }
+
+  if (/(certif|achievement|award|hackathon|competition|internship)/.test(q)) {
+    return `Certificates and programs:\n${knowledgeBase.certifications.join("\n")}\n\nHe also built Sahayak for the Forge Gen AI Buildathon.`;
+  }
+
+  if (/(film|video|youtube|content|creative|hobby|hobbies)/.test(q)) {
+    return `${profile.offScreen} You can find his work on YouTube: ${siteConfig.social.youtube}`;
+  }
+
+  return null;
+}
 
 export async function getPortfolioAnswer(question: string): Promise<string> {
   const normalized = question.trim();
@@ -58,47 +118,8 @@ export async function getPortfolioAnswer(question: string): Promise<string> {
     return "Please ask me about Nikhil's education, projects, skills, experience, or contact details.";
   }
 
-  const q = normalized.toLowerCase();
-
-  if (/(who is nikhil|introduce nikhil|who is he|about nikhil)/.test(q)) {
-    return `${knowledgeBase.name} is a 3rd-year Computer Science and Engineering student at IIIT Manipur specializing in Artificial Intelligence and Data Science. He builds software, AI systems, and data-driven applications with a focus on practical engineering.`;
-  }
-
-  if (/(what does he study|what does nikhil study|study|branch|program|degree|specializ)/.test(q)) {
-    return `He is pursuing ${knowledgeBase.program} at ${knowledgeBase.institute}, with specialization in ${knowledgeBase.specialization}.`;
-  }
-
-  if (/(what projects|show me his projects|projects has he built|quant-x|quantum learn(?:ing)? ai|quantumlearn ai)/.test(q)) {
-    return `His project work includes Quant-X, QuantumLearn AI, Fraud Transaction Detection, Customer Segmentation System, Loan Prediction, Credit Default Risk, and Titanic Survival Predictor.`;
-  }
-
-  if (/(quant-x|tell me about quant-x)/.test(q)) {
-    return `Quant-X is a production-oriented C++ quantitative trading and high-performance matching engine project focused on low-latency systems, order books, market data, and matching engine logic.`;
-  }
-
-  if (/(what technologies|tech stack|what does he use|tools)/.test(q)) {
-    return `He works with ${knowledgeBase.skills}`;
-  }
-
-  if (/(does he know c\+\+|c\+\+|python|typescript|next|react)/.test(q)) {
-    return `Yes. Nikhil works with C++, Python, JavaScript, TypeScript, React, Next.js, PostgreSQL, and modern AI/data tools such as NumPy, Pandas, Scikit-learn, and PyTorch.`;
-  }
-
-  if (/(contact|how can i contact|email|phone|linkedin|github)/.test(q)) {
-    return `You can reach out via email at ${siteConfig.email}, phone at ${siteConfig.phone}, GitHub at ${siteConfig.social.github}, or LinkedIn at ${siteConfig.social.linkedin}.`;
-  }
-
-  if (/(what is his specialization|specialization|current year)/.test(q)) {
-    return `His specialization is ${knowledgeBase.specialization}, and he is currently in his 3rd year.`;
-  }
-
-  if (/(experience|journey|what is he building|currently building|learning)/.test(q)) {
-    return `${knowledgeBase.currentBuild} He is also actively learning and improving in AI, ML, data systems, and product-oriented software engineering.`;
-  }
-
-  if (/(achievement|certification|award)/.test(q)) {
-    return `I don't have achievement details to share right now. The portfolio still includes a certifications section.`;
-  }
+  const local = localAnswer(normalized);
+  if (local) return local;
 
   if (process.env.AI_API_KEY && (process.env.AI_PROVIDER ?? "openai") === "openai") {
     try {
@@ -114,9 +135,10 @@ export async function getPortfolioAnswer(question: string): Promise<string> {
           messages: [
             { role: "system", content: baseSystemPrompt },
             { role: "system", content: `Portfolio info: ${JSON.stringify(knowledgeBase)}` },
-            { role: "user", content: question },
+            { role: "user", content: normalized },
           ],
         }),
+        signal: AbortSignal.timeout(15_000),
       });
 
       if (response.ok) {
@@ -130,9 +152,9 @@ export async function getPortfolioAnswer(question: string): Promise<string> {
         }
       }
     } catch {
-      // Fall through to the local knowledge base answer.
+      // Fall through to the default answer.
     }
   }
 
-  return "I don't have that information yet. You can contact Nikhil directly.";
+  return "I don't have that information yet. You can contact Nikhil directly, or try asking about his projects, skills or education.";
 }
