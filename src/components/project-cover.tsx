@@ -16,7 +16,10 @@ const W = 400;
 const H = 250;
 const r2 = (value: number) => Math.round(value * 100) / 100;
 
-function Motif({ motif, rand, stroke, soft }: { motif: CoverMotif; rand: () => number; stroke: string; soft: string }) {
+function Motif({ motif, seed, stroke, soft }: { motif: CoverMotif; seed: string; stroke: string; soft: string }) {
+  // Create the PRNG per render: a shared stateful closure would advance across
+  // React's double/re-renders and produce output that differs from the server.
+  const rand = seeded(seed);
   switch (motif) {
     case "orbit": {
       const cx = 280;
@@ -203,7 +206,6 @@ export function ProjectCover({
   hue: number;
   className?: string;
 }) {
-  const rand = seeded(slug);
   const stroke = `hsl(${hue} 95% 68%)`;
   const soft = `hsl(${hue} 70% 45%)`;
   const id = `cover-${slug}`;
@@ -227,7 +229,7 @@ export function ProjectCover({
       </defs>
       <rect width={W} height={H} fill={`url(#${id}-bg)`} />
       <rect width={W} height={H} fill={`url(#${id}-dots)`} />
-      <Motif motif={motif} rand={rand} stroke={stroke} soft={soft} />
+      <Motif motif={motif} seed={slug} stroke={stroke} soft={soft} />
       <text x={26} y={H - 28} fill={stroke} opacity={0.9} fontSize={64} fontWeight={600} letterSpacing={-3} fontFamily="var(--font-geist-sans), sans-serif">
         {monogram}
       </text>
